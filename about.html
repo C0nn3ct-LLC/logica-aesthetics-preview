@@ -1,1 +1,2250 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=robots content='noindex,nofollow'><title>About | Logica Aesthetics</title><link rel=stylesheet href=styles.css><style>:root{--bg:#faf3ee;--ink:#3a2b2b;--accent:#b98a7a;--gold:#b08d57}</style></head><body><header><a class=logo href=index.html>Logica</a><nav><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Book</a></nav></header><main class=page><section class=split><div><p class=eyebrow>About</p><h1>Dacia Cahanin-Salinas, CCMA</h1><p>Dacia's aesthetics journey began in 1998. Founded in 2020, Logica approaches beauty as both science and art, with treatments under the medical direction of Dr. Justo L. Cisneros.</p><p>A boutique med spa in the heart of Georgetown, founded by Dacia Cahanin-Salinas, blending artistry, safety and advanced technique.</p></div><img class=poster src=assets/poster.jpg alt='Calm med spa interior'></section></main><footer><h2>Logica Aesthetics</h2><p>101 River Hills Drive, Suite 1, Georgetown, TX 78628<br>Mon–Fri 10am–5pm · Sat by contact · Sun closed<br><a href=tel:+17372154020>(737) 215-4020</a> · <a href=mailto:dacia@logicaaesthetics.com>dacia@logicaaesthetics.com</a></p><p class=small>Free preview concept. Imagery is illustrative; real clinic photos can be swapped in.</p></footer><script src=script.js></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logica Aesthetics — Georgetown, TX Medical Spa</title>
+  <meta name="description" content="A boutique med spa in the heart of Georgetown, founded by Dacia Cahanin-Salinas, blending artistry, safety and advanced technique.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & RESET
+    ========================================================= */
+    :root {
+      --ivory: #FBF7F3;
+      --ivory-warm: #F4E9E2;
+      --ivory-card: #FFFFFF;
+      --sage-pale: #F1E2DA;
+      --sage-muted: #C4A08F;
+      --sage: #A67C6B;
+      --sage-deep: #4A342C;
+      --gold-light: #DFC690;
+      --gold: #B08D57;
+      --gold-dark: #9B7836;
+      --ink: #332723;
+      --ink-soft: #66524B;
+      --ink-muted: #767F78;
+      --border: rgba(74,52,44,.14);
+      --border-gold: rgba(194, 157, 87, 0.35);
+      --error: #B4413B;
+      --error-bg: #FDF2F2;
+      --success: #2F6644;
+      --success-bg: #EFF7F1;
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --shadow-soft: 0 12px 40px rgba(29, 34, 30, 0.06);
+      --shadow-hover: 0 20px 50px rgba(29, 34, 30, 0.11);
+
+      --nav-height: 78px;
+      --container-max: 1220px;
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--ivory);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--ivory);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img, svg, canvas, iframe {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Accessibility: Skip Link & Focus States */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 9999;
+      background: var(--sage-deep);
+      color: var(--ivory);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================
+       GLOBAL SCROLL PROGRESS BAR
+    ========================================================= */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 1100;
+      background: rgba(194, 157, 87, 0.14);
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage) 0%, var(--gold) 65%, var(--gold-light) 100%);
+      transform-origin: left center;
+      will-change: width;
+    }
+
+    /* =========================================================
+       STICKY NAVIGATION
+    ========================================================= */
+    .site-header {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      transition: background-color 0.4s var(--ease-luxury),
+                  border-color 0.4s var(--ease-luxury),
+                  box-shadow 0.4s var(--ease-luxury),
+                  backdrop-filter 0.4s var(--ease-luxury);
+      border-bottom: 1px solid rgba(250, 248, 245, 0.12);
+      background: rgba(29, 34, 30, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ivory);
+    }
+
+    .site-header.scrolled {
+      background: rgba(250, 248, 245, 0.94);
+      color: var(--ink);
+      border-bottom-color: var(--border);
+      box-shadow: 0 6px 28px rgba(29, 34, 30, 0.06);
+    }
+
+    .nav-inner {
+      max-width: var(--container-max);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      z-index: 1002;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold-light);
+      transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .site-header.scrolled .brand-mark {
+      color: var(--gold-dark);
+      background: rgba(194, 157, 87, 0.08);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      padding: 0.3rem 0;
+      opacity: 0.9;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease-luxury);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      opacity: 1;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-cta {
+      padding: 0.72rem 1.45rem !important;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(194, 157, 87, 0.16);
+      color: var(--ivory);
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
+    }
+
+    .nav-cta::after {
+      display: none;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .site-header.scrolled .nav-cta {
+      background: var(--sage-deep);
+      border-color: var(--sage-deep);
+      color: var(--ivory);
+    }
+
+    .site-header.scrolled .nav-cta:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      color: var(--ivory);
+    }
+
+    /* Mobile Hamburger */
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 1002;
+      transition: border-color 0.3s ease;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: currentColor;
+      transition: transform 0.3s var(--ease-luxury), opacity 0.25s ease;
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    /* =========================================================
+       SCROLL-CRAFT HERO (400vh + STICKY 100vh CANVAS)
+    ========================================================= */
+    .hero-scroll-section {
+      position: relative;
+      height: 400vh;
+      background: #1B211C;
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    /* Atmospheric vignette over canvas for high-contrast typography */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(25, 31, 26, 0.16) 0%, rgba(18, 23, 19, 0.66) 100%),
+        linear-gradient(to bottom, rgba(18, 23, 19, 0.45) 0%, rgba(18, 23, 19, 0.15) 40%, rgba(18, 23, 19, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    /* Primary Parallax Hero Copy */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 860px;
+      padding: 0 1.5rem;
+      text-align: center;
+      color: var(--ivory);
+      will-change: opacity, transform;
+    }
+
+    .hero-layer {
+      will-change: transform, opacity;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: rgba(223, 198, 144, 0.6);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 7vw, 5.75rem);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      max-width: 560px;
+      margin: 0 auto 2.25rem;
+      font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+      font-weight: 300;
+      color: rgba(250, 248, 245, 0.88);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Mid-scroll editorial reveal inside sticky hero */
+    .hero-chapter-two {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 1.5rem;
+      color: var(--ivory);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .hero-chapter-two p.chapter-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .hero-chapter-two h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.12;
+      max-width: 720px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-chapter-two p.chapter-copy {
+      max-width: 520px;
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(250, 248, 245, 0.84);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 2rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.3s var(--ease-luxury),
+                  background-color 0.3s ease,
+                  border-color 0.3s ease,
+                  color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(194, 157, 87, 0.32);
+    }
+
+    .btn-ghost {
+      background: rgba(250, 248, 245, 0.08);
+      color: var(--ivory);
+      border-color: rgba(250, 248, 245, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(250, 248, 245, 0.18);
+      border-color: var(--ivory);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: var(--sage-deep);
+      color: var(--ivory);
+      border-color: var(--sage-deep);
+    }
+
+    .btn-dark:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Hero HUD: Scroll Prompt & Frame/Percentage Indicator */
+    .hero-hud {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1.75rem;
+      z-index: 4;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      pointer-events: none;
+      color: rgba(250, 248, 245, 0.85);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: opacity 0.35s ease;
+    }
+
+    .scroll-cue-line {
+      width: 36px;
+      height: 1px;
+      background: rgba(250, 248, 245, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-cue-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--gold-light);
+      transform: translateX(-100%);
+      animation: scrollCueSlide 2.2s var(--ease-luxury) infinite;
+    }
+
+    @keyframes scrollCueSlide {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .frame-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(20, 25, 21, 0.56);
+      border: 1px solid rgba(223, 198, 144, 0.28);
+      backdrop-filter: blur(10px);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .frame-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 10px rgba(223, 198, 144, 0.8);
+    }
+
+    .hero-mini-bar {
+      width: 48px;
+      height: 2px;
+      background: rgba(250, 248, 245, 0.22);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .hero-mini-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-light);
+    }
+
+    /* =========================================================
+       SHARED SECTION LAYOUT & TYPOGRAPHY
+    ========================================================= */
+    .section {
+      padding: clamp(4.5rem, 9vw, 7.5rem) 1.5rem;
+      position: relative;
+    }
+
+    .section-warm {
+      background-color: var(--ivory-warm);
+    }
+
+    .section-sage {
+      background-color: var(--sage-deep);
+      color: var(--ivory);
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .section-header.centered {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-sage .eyebrow {
+      color: var(--gold-light);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--sage);
+    }
+
+    .section-sage .section-title em {
+      color: var(--gold-light);
+    }
+
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      font-weight: 300;
+    }
+
+    .section-sage .section-lead {
+      color: rgba(250, 248, 245, 0.8);
+    }
+
+    /* Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* =========================================================
+       SERVICES SECTION (6+ CARDS)
+    ========================================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2.1rem 1.85rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.4s var(--ease-luxury),
+                  box-shadow 0.4s var(--ease-luxury),
+                  border-color 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sage-muted), var(--gold));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-gold);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      background: var(--sage-pale);
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+    }
+
+    .service-duration {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .service-name {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
+      color: var(--ink);
+    }
+
+    .service-desc {
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.75rem;
+      flex-grow: 1;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .service-price {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--sage-deep);
+    }
+
+    .service-price span {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-left: 0.25rem;
+    }
+
+    .service-book-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0;
+      transition: color 0.25s ease, gap 0.25s ease;
+    }
+
+    .service-book-btn:hover {
+      color: var(--sage-deep);
+      gap: 0.65rem;
+    }
+
+    /* =========================================================
+       ABOUT SECTION WITH STATS
+    ========================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 480px;
+      background:
+        radial-gradient(circle at 24% 22%, rgba(223, 198, 144, 0.34), transparent 52%),
+        radial-gradient(circle at 80% 78%, rgba(109, 127, 112, 0.42), transparent 55%),
+        linear-gradient(145deg, #2C372E 0%, #445447 48%, #262E28 100%);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ivory);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .about-visual::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(223, 198, 144, 0.32);
+      border-radius: calc(var(--radius-lg) - 10px);
+      pointer-events: none;
+    }
+
+    .about-monogram {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 198, 144, 0.55);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .about-quote {
+      position: relative;
+      z-index: 1;
+      max-width: 390px;
+    }
+
+    .about-quote blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-style: italic;
+      line-height: 1.28;
+      margin-bottom: 1rem;
+      color: var(--ivory);
+    }
+
+    .about-quote cite {
+      font-style: normal;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .about-pillars {
+      list-style: none;
+      margin: 1.75rem 0 2.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .about-pillars li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .pillar-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: var(--sage-pale);
+      color: var(--sage-deep);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-card {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--sage-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .stars {
+      color: var(--gold-light);
+      letter-spacing: 0.18em;
+      font-size: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .author-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ivory);
+    }
+
+    .author-treatment {
+      font-size: 0.76rem;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+    }
+
+    /* =========================================================
+       CONTACT & BOOKING SECTION + GOOGLE MAPS
+    ========================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 5vw, 3.5rem);
+      align-items: start;
+    }
+
+    .booking-card {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+    }
+
+    .form-group label .req {
+      color: var(--gold-dark);
+      margin-left: 2px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(62, 77, 65, 0.24);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 0.95rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .form-control:hover {
+      border-color: var(--sage);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      background: var(--ivory-card);
+      box-shadow: 0 0 0 3px rgba(194, 157, 87, 0.2);
+    }
+
+    .form-control[aria-invalid="true"] {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    textarea.form-control {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: var(--error);
+      min-height: 1.1em;
+      display: block;
+    }
+
+    .form-submit-row {
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .form-privacy-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .form-success {
+      display: none;
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      background: var(--success-bg);
+      border: 1px solid rgba(47, 102, 68, 0.28);
+      color: var(--sage-deep);
+      text-align: center;
+    }
+
+    .form-success.is-visible {
+      display: block;
+    }
+
+    .form-success-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: var(--success);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+    }
+
+    .form-success h3 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-success p {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Contact Info & Map Column */
+    .contact-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      color: var(--sage-deep);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .contact-value a:hover {
+      color: var(--gold-dark);
+      text-decoration: underline;
+    }
+
+    .hours-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 1.15rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--ink-soft);
+    }
+
+    .hours-list li strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .map-wrapper {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      background: var(--sage-pale);
+      height: 290px;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: saturate(0.85) contrast(0.98);
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    .site-footer {
+      background: #1B211C;
+      color: rgba(250, 248, 245, 0.78);
+      padding: 3.5rem 1.5rem 2.25rem;
+    }
+
+    .footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(250, 248, 245, 0.12);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      list-style: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      max-width: var(--container-max);
+      margin: 1.5rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: rgba(250, 248, 245, 0.56);
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+    ========================================================= */
+    @media (max-width: 1024px) {
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual {
+        min-height: 360px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: rgba(27, 33, 28, 0.98);
+        color: var(--ivory);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        padding: 2rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.35s var(--ease-luxury),
+                    transform 0.35s var(--ease-luxury),
+                    visibility 0.35s;
+        z-index: 1001;
+      }
+
+      .nav-links.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        font-size: 1.15rem;
+        color: var(--ivory);
+      }
+
+      .site-header.scrolled .nav-links .nav-cta {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--ink);
+      }
+
+      .hero-hud {
+        flex-direction: column;
+        align-items: center;
+        bottom: 1.25rem;
+      }
+    }
+
+    /* =========================================================
+       PREFERS-REDUCED-MOTION
+    ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="global-progress-bar"></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Logica Aesthetics Home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-text">
+          <span class="brand-name">Logica</span>
+          <span class="brand-sub">Aesthetics</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Visit</a></li>
+          <li><a href="#contact">Location</a></li>
+          <li><a href="#contact" class="nav-cta">Book Consultation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-scroll-section" id="hero" aria-label="Logica Aesthetics Introduction">
+      <div class="hero-sticky">
+        <img src="assets/poster.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0"><canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-content" id="hero-content">
+          <p class="hero-eyebrow hero-layer" data-parallax="0.35">Georgetown, TX · Medical Spa</p>
+          <h1 class="hero-title hero-layer" data-parallax="0.65">Science. Artistry.<br><em>Natural beauty.</em>
+</h1>
+          <p class="hero-subtitle hero-layer" data-parallax="0.95">A boutique med spa in the heart of Georgetown, founded by Dacia Cahanin-Salinas, blending artistry, safety and advanced technique.</p>
+          <div class="hero-actions hero-layer" data-parallax="1.15">
+            <a href="#contact" class="btn btn-primary">Reserve Consultation</a>
+            <a href="#services" class="btn btn-ghost">Services</a>
+          </div>
+        </div>
+
+        <div class="hero-chapter-two" id="hero-chapter-two" aria-hidden="true">
+          <p class="chapter-kicker">Meet Dacia Cahanin-Salinas, CCMA</p>
+          <h2>Beauty approached as both science and art.</h2>
+          <p class="chapter-copy">Founded in 2020, Logica provides treatments under the medical direction of Dr. Justo L. Cisneros.</p>
+        </div>
+
+        <div class="hero-hud">
+          <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+            <span class="scroll-cue-line"></span>
+            <span>Scroll to explore</span>
+          </div>
+
+          <div class="frame-indicator" aria-live="off" aria-label="Scroll sequence progress">
+            <span class="frame-dot" aria-hidden="true"></span>
+            <span id="frame-readout">Frame 01 / 48</span>
+            <span aria-hidden="true">·</span>
+            <span id="percent-readout">0%</span>
+            <span class="hero-mini-bar" aria-hidden="true">
+              <span class="hero-mini-bar-fill" id="hero-mini-bar-fill"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Services</span>
+          <h2 class="section-title" id="services-heading">Care designed <em>around you</em>
+</h2>
+          <p class="section-lead">Start with a consultation. Your provider will recommend what fits your goals, anatomy and medical history.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div>
+              <div class="service-top">
+                <span class="service-tag">Injectables</span>
+                </div>
+              <h3 class="service-name">Neuromodulators</h3>
+              <p class="service-desc">Botox® and Dysport® to soften fine lines and wrinkles.</p>
+            </div>
+            <div class="service-footer">
+              <button type="button" class="service-book-btn" data-select-service="Neuromodulators">Request consultation →</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-1">
+            <div>
+              <div class="service-top">
+                <span class="service-tag">Injectables</span>
+                </div>
+              <h3 class="service-name">Dermal Fillers</h3>
+              <p class="service-desc">RHA® and Juvéderm® for cheeks, lips, chin, jawline and temples.</p>
+            </div>
+            <div class="service-footer">
+              <button type="button" class="service-book-btn" data-select-service="Dermal Fillers">Request consultation →</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-2">
+            <div>
+              <div class="service-top">
+                <span class="service-tag">Skin Renewal</span>
+                </div>
+              <h3 class="service-name">Microneedling</h3>
+              <p class="service-desc">Dermalogica PRO Pen treatments for texture and acne scars.</p>
+            </div>
+            <div class="service-footer">
+              <button type="button" class="service-book-btn" data-select-service="Microneedling">Request consultation →</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <div class="service-top">
+                <span class="service-tag">Skin Renewal</span>
+                </div>
+              <h3 class="service-name">Skin Peels</h3>
+              <p class="service-desc">In-office resurfacing for tone, texture and clarity.</p>
+            </div>
+            <div class="service-footer">
+              <button type="button" class="service-book-btn" data-select-service="Skin Peels">Request consultation →</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-1">
+            <div>
+              <div class="service-top">
+                <span class="service-tag">Contour</span>
+                </div>
+              <h3 class="service-name">KYBELLA®</h3>
+              <p class="service-desc">Submental contour refinement for fullness beneath the chin.</p>
+            </div>
+            <div class="service-footer">
+              <button type="button" class="service-book-btn" data-select-service="KYBELLA®">Request consultation →</button>
+            </div>
+          </article>
+
+          <article class="service-card reveal reveal-delay-2">
+            <div>
+              <div class="service-top">
+                <span class="service-tag">Wellness</span>
+                </div>
+              <h3 class="service-name">Wellness &amp; Weight</h3>
+              <p class="service-desc">Individualized medical weight management consultations.</p>
+            </div>
+            <div class="service-footer">
+              <button type="button" class="service-book-btn" data-select-service="Wellness &amp; Weight">Request consultation →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-warm" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-monogram" aria-hidden="true">L</div>
+            <div class="about-quote">
+              <blockquote>“Science. Artistry. Natural beauty.”</blockquote>
+              <cite>Logica Aesthetics</cite>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-1">
+            <span class="eyebrow">About</span>
+            <h2 class="section-title" id="about-heading">Science, artistry, <em>natural beauty.</em>
+</h2>
+            <p class="section-lead">A boutique med spa in the heart of Georgetown, founded by Dacia Cahanin-Salinas, blending artistry, safety and advanced technique.</p>
+
+            <ul class="about-pillars">
+              <li>
+                <span class="pillar-icon" aria-hidden="true">✓</span>
+                <span><strong>Dacia Cahanin-Salinas, CCMA</strong> Dacia’s aesthetics journey began in 1998.</span>
+              </li>
+              <li>
+                <span class="pillar-icon" aria-hidden="true">✓</span>
+                <span><strong>Founded in 2020</strong> Logica approaches beauty as both science and art.</span>
+              </li>
+              <li>
+                <span class="pillar-icon" aria-hidden="true">✓</span>
+                <span><strong>Medical direction</strong> Treatments are provided under the medical direction of Dr. Justo L. Cisneros.</span>
+              </li>
+            </ul>
+
+            <div class="stats-grid" aria-label="Clinic details">
+              <div class="stat-card">
+                <div class="stat-value">1998</div>
+                <div class="stat-label">Dacia’s journey began</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">2020</div>
+                <div class="stat-label">Logica founded</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">CCMA</div>
+                <div class="stat-label">Dacia Cahanin-Salinas</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">Georgetown</div>
+                <div class="stat-label">Texas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Book</span>
+          <h2 class="section-title" id="contact-heading">Request a <em>consultation</em>
+</h2>
+          <p class="section-lead">Share your preferred date and service. Submitting opens your email app with the request addressed to the clinic.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="booking-card reveal">
+            <form id="booking-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="full-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="full-name" name="name" class="form-control" autocomplete="name" placeholder="Your full name" required aria-describedby="error-name">
+                  <span class="field-error" id="error-name" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" class="form-control" autocomplete="email" placeholder="you@example.com" required aria-describedby="error-email">
+                  <span class="field-error" id="error-email" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                  <input type="tel" id="phone" name="phone" class="form-control" autocomplete="tel" placeholder="(737) 215-4020" required aria-describedby="error-phone">
+                  <span class="field-error" id="error-phone" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="preferred-date">Preferred Date <span class="req" aria-hidden="true">*</span></label>
+                  <input type="date" id="preferred-date" name="preferredDate" class="form-control" required aria-describedby="error-date">
+                  <span class="field-error" id="error-date" role="alert"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="service-select">Treatment of Interest <span class="req" aria-hidden="true">*</span></label>
+                  <select id="service-select" name="service" class="form-control" required aria-describedby="error-service">
+                    <option value="">Select a service or consultation...</option>
+<option value="Consultation">Consultation</option>
+<option value="Neuromodulators">Neuromodulators</option>
+<option value="Dermal Fillers">Dermal Fillers</option>
+<option value="Microneedling">Microneedling</option>
+<option value="Skin Peels">Skin Peels</option>
+<option value="KYBELLA®">KYBELLA®</option>
+<option value="Wellness &amp; Weight">Wellness &amp; Weight</option></select>
+                  <span class="field-error" id="error-service" role="alert"></span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="message">Goals or Questions <span class="req" aria-hidden="true">*</span></label>
+                  <textarea id="message" name="message" class="form-control" placeholder="Share your goals, questions, or preferred time of day..." required aria-describedby="error-message"></textarea>
+                  <span class="field-error" id="error-message" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <p class="form-privacy-note">Free preview form · Opens your email app to send</p>
+                <button type="submit" class="btn btn-dark">Request Consultation</button>
+              </div>
+            </form>
+
+            <div class="form-success" id="form-success" role="status" aria-live="polite">
+              <div class="form-success-icon" aria-hidden="true">✓</div>
+              <h3>Email Request Ready</h3>
+              <p id="success-summary">Your email app should open with the consultation request addressed to the clinic.</p>
+              <button type="button" class="btn btn-dark" id="reset-form-btn">Send Another Request</button>
+            </div>
+          </div>
+
+          <aside class="contact-aside reveal reveal-delay-1" aria-label="Clinic details and map">
+            <div class="info-card">
+              <h3>Logica Aesthetics</h3>
+              <ul class="contact-list">
+                <li>
+                  <span class="contact-label">Address</span>
+                  <span class="contact-value">101 River Hills Drive, Suite 1, Georgetown, TX 78628</span>
+                </li>
+                <li>
+                  <span class="contact-label">Phone</span>
+                  <span class="contact-value"><a href="tel:+17372154020">(737) 215-4020</a></span>
+                </li>
+                <li>
+                  <span class="contact-label">Email</span>
+                  <span class="contact-value"><a href="mailto:dacia@logicaaesthetics.com">dacia@logicaaesthetics.com</a></span>
+                </li>
+              </ul>
+
+              <ul class="hours-list" aria-label="Opening hours">
+                <li>
+<strong>Monday – Friday</strong> <span>10:00 AM – 5:00 PM</span>
+</li>
+                <li>
+<strong>Saturday</strong> <span>By contact</span>
+</li>
+                <li>
+<strong>Sunday</strong> <span>Closed</span>
+</li>
+              </ul>
+            </div>
+
+            <div class="map-wrapper">
+              <iframe title="Logica Aesthetics Location Map — Georgetown, TX" src="https://www.google.com/maps?q=101+River+Hills+Drive%2C+Suite+1%2C+Georgetown%2C+TX+78628&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="index.html" class="brand" aria-label="Logica Aesthetics Home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-text">
+          <span class="brand-name">Logica</span>
+          <span class="brand-sub">Aesthetics</span>
+        </span>
+      </a>
+
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Visit</a></li>
+        <li><a href="#contact">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>Free preview concept <span id="year"></span>. Imagery is illustrative; real clinic photos can be swapped in.</span>
+      <span>Logica Aesthetics · Georgetown, TX</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+         MOTION PREFERENCE & UTILITIES
+      ========================================================= */
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let prefersReducedMotion = motionQuery.matches;
+      motionQuery.addEventListener('change', (e) => {
+        prefersReducedMotion = e.matches;
+      });
+
+      const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* =========================================================
+         STICKY NAV & MOBILE HAMBURGER MENU
+      ========================================================= */
+      const header = document.getElementById('site-header');
+      const navToggle = document.getElementById('nav-toggle');
+      const primaryNav = document.getElementById('primary-nav');
+      const globalProgressBar = document.getElementById('global-progress-bar');
+
+      const updateHeaderAndGlobalProgress = () => {
+        const scrollY = window.scrollY || window.pageYOffset;
+        header.classList.toggle('scrolled', scrollY > 40);
+
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pageProgress = docHeight > 0 ? clamp(scrollY / docHeight, 0, 1) : 0;
+        globalProgressBar.style.width = `${(pageProgress * 100).toFixed(2)}%`;
+      };
+
+      const setMenuState = (isOpen) => {
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        primaryNav.classList.toggle('is-open', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      };
+
+      navToggle.addEventListener('click', () => {
+        const currentlyOpen = navToggle.getAttribute('aria-expanded') === 'true';
+        setMenuState(!currentlyOpen);
+      });
+
+      primaryNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+          setMenuState(false);
+          navToggle.focus();
+        }
+      });
+
+      /* =========================================================
+         SCROLL-CRAFT HERO: 48-FRAME SCRUB + LERP + ZOOM + FALLBACK
+      ========================================================= */
+      const TOTAL_FRAMES = 48;
+      const heroSection = document.getElementById('hero');
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      const heroContent = document.getElementById('hero-content');
+      const heroLayers = Array.from(heroContent.querySelectorAll('.hero-layer'));
+      const heroChapterTwo = document.getElementById('hero-chapter-two');
+      const scrollCue = document.getElementById('scroll-cue');
+      const frameReadout = document.getElementById('frame-readout');
+      const percentReadout = document.getElementById('percent-readout');
+      const heroMiniBarFill = document.getElementById('hero-mini-bar-fill');
+
+      const frames = new Array(TOTAL_FRAMES);
+      const loadedFlags = new Array(TOTAL_FRAMES).fill(false);
+      let anyFrameLoaded = false;
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let lastRenderedProgress = -1;
+      let needsRedraw = true;
+      let viewportW = window.innerWidth;
+      let viewportH = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const getFrameSrc = (indexZeroBased) => {
+        const num = String(indexZeroBased + 1).padStart(3, '0');
+        return `assets/frames/frame-${num}.jpg`;
+      };
+
+      // Preload 48 frames (frame-001.jpg through frame-048.jpg)
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          loadedFlags[i] = true;
+          anyFrameLoaded = true;
+          needsRedraw = true;
+        };
+        img.onerror = () => {
+          loadedFlags[i] = false;
+        };
+        img.src = getFrameSrc(i);
+        frames[i] = img;
+      }
+
+      const resizeCanvas = () => {
+        const rect = canvas.getBoundingClientRect();
+        viewportW = Math.max(1, Math.round(rect.width));
+        viewportH = Math.max(1, Math.round(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(viewportW * dpr);
+        canvas.height = Math.round(viewportH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        needsRedraw = true;
+      };
+
+      // Find exact or nearest loaded frame
+      const getBestLoadedFrame = (targetIdx) => {
+        if (loadedFlags[targetIdx] && frames[targetIdx].naturalWidth > 0) {
+          return frames[targetIdx];
+        }
+        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+          const prev = targetIdx - offset;
+          if (prev >= 0 && loadedFlags[prev] && frames[prev].naturalWidth > 0) {
+            return frames[prev];
+          }
+          const next = targetIdx + offset;
+          if (next < TOTAL_FRAMES && loadedFlags[next] && frames[next].naturalWidth > 0) {
+            return frames[next];
+          }
+        }
+        return null;
+      };
+
+      // Cover-fit image drawing with subtle scroll zoom (1.0 -> 1.15)
+      const drawImageCover = (img, zoom) => {
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const canvasRatio = viewportW / viewportH;
+
+        let drawW, drawH;
+        if (canvasRatio > imgRatio) {
+          drawW = viewportW;
+          drawH = viewportW / imgRatio;
+        } else {
+          drawH = viewportH;
+          drawW = viewportH * imgRatio;
+        }
+
+        drawW *= zoom;
+        drawH *= zoom;
+
+        const offsetX = (viewportW - drawW) * 0.5;
+        const offsetY = (viewportH - drawH) * 0.5;
+
+        ctx.fillStyle = '#1B211C';
+        ctx.fillRect(0, 0, viewportW, viewportH);
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      };
+
+      // Luxury animated botanical/gold gradient fallback when frames are unavailable
+      const drawFallbackScene = (progress, timeSec, zoom) => {
+        ctx.save();
+        ctx.translate(viewportW * 0.5, viewportH * 0.5);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-viewportW * 0.5, -viewportH * 0.5);
+
+        const t = prefersReducedMotion ? 0 : timeSec * 0.35;
+
+        // Deep sage-ivory-gold atmospheric base
+        const baseGrad = ctx.createLinearGradient(
+          0,
+          0,
+          viewportW * (0.65 + progress * 0.35),
+          viewportH
+        );
+        baseGrad.addColorStop(0, '#1D251F');
+        baseGrad.addColorStop(0.45, '#334236');
+        baseGrad.addColorStop(0.82, '#536153');
+        baseGrad.addColorStop(1, '#262C27');
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(0, 0, viewportW, viewportH);
+
+        // Luminous drifting orbs responding to scroll & subtle time
+        const orbs = [
+          {
+            x: viewportW * (0.28 + Math.sin(t + progress * 3.1) * 0.14),
+            y: viewportH * (0.34 + Math.cos(t * 0.8 + progress * 2.4) * 0.12),
+            r: Math.max(viewportW, viewportH) * 0.44,
+            colorInner: 'rgba(223, 198, 144, 0.34)',
+            colorOuter: 'rgba(223, 198, 144, 0)'
+          },
+          {
+            x: viewportW * (0.74 - Math.cos(t * 0.9 + progress * 2.8) * 0.16),
+            y: viewportH * (0.62 - Math.sin(t * 0.7 + progress * 2.1) * 0.14),
+            r: Math.max(viewportW, viewportH) * 0.48,
+            colorInner: 'rgba(152, 168, 154, 0.30)',
+            colorOuter: 'rgba(152, 168, 154, 0)'
+          },
+          {
+            x: viewportW * (0.52 + Math.sin(t * 0.6 - progress * 4.0) * 0.18),
+            y: viewportH * (0.50 + Math.cos(t * 0.5 + progress * 3.2) * 0.15),
+            r: Math.max(viewportW, viewportH) * 0.32,
+            colorInner: 'rgba(250, 248, 245, 0.18)',
+            colorOuter: 'rgba(250, 248, 245, 0)'
+          }
+        ];
+
+        for (const orb of orbs) {
+          const g = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.r);
+          g.addColorStop(0, orb.colorInner);
+          g.addColorStop(1, orb.colorOuter);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, viewportW, viewportH);
+        }
+
+        // Subtle golden architectural rings expanding with scroll
+        const ringCount = 3;
+        ctx.lineWidth = 1;
+        for (let i = 0; i < ringCount; i++) {
+          const radius = Math.min(viewportW, viewportH) * (0.2 + i * 0.12 + progress * 0.14);
+          ctx.beginPath();
+          ctx.arc(
+            viewportW * 0.5 + Math.sin(t + i) * 18,
+            viewportH * 0.5 + Math.cos(t * 0.8 + i) * 14,
+            radius,
+            0,
+            Math.PI * 2
+          );
+          ctx.strokeStyle = `rgba(223, 198, 144, ${0.14 - i * 0.03})`;
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      };
+
+      const updateHeroTypography = (progress) => {
+        // Fade & parallax primary hero copy between 0% and 48% scroll
+        const fadeOut = clamp(1 - progress / 0.45, 0, 1);
+        heroContent.style.opacity = fadeOut.toFixed(3);
+        heroContent.style.pointerEvents = fadeOut < 0.08 ? 'none' : 'auto';
+
+        if (!prefersReducedMotion) {
+          for (const layer of heroLayers) {
+            const speed = parseFloat(layer.dataset.parallax || '0.5');
+            const shiftY = -progress * speed * 260;
+            layer.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0)`;
+          }
+        } else {
+          for (const layer of heroLayers) {
+            layer.style.transform = 'none';
+          }
+        }
+
+        // Mid-scroll poetic reveal between 46% and 92%
+        const inAlpha = clamp((progress - 0.44) / 0.16, 0, 1);
+        const outAlpha = clamp((0.95 - progress) / 0.15, 0, 1);
+        const chapterAlpha = Math.min(inAlpha, outAlpha);
+        heroChapterTwo.style.opacity = chapterAlpha.toFixed(3);
+        if (!prefersReducedMotion) {
+          const chapterY = (1 - inAlpha) * 32 - (1 - outAlpha) * 28;
+          heroChapterTwo.style.transform = `translate3d(0, ${chapterY.toFixed(2)}px, 0)`;
+        } else {
+          heroChapterTwo.style.transform = 'none';
+        }
+
+        // Scroll cue fades out gently once scrolling begins
+        scrollCue.style.opacity = clamp(1 - progress * 6, 0, 1).toFixed(3);
+
+        // HUD Frame & Percentage Indicator
+        const frameNum = Math.min(TOTAL_FRAMES, Math.max(1, Math.round(progress * (TOTAL_FRAMES - 1)) + 1));
+        const pct = Math.round(progress * 100);
+        frameReadout.textContent = `Frame ${String(frameNum).padStart(2, '0')} / ${TOTAL_FRAMES}`;
+        percentReadout.textContent = `${pct}%`;
+        heroMiniBarFill.style.width = `${pct}%`;
+      };
+
+      const computeHeroTargetProgress = () => {
+        const rect = heroSection.getBoundingClientRect();
+        const scrollable = heroSection.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) {
+          targetProgress = 0;
+          return;
+        }
+        targetProgress = clamp(-rect.top / scrollable, 0, 1);
+      };
+
+      const renderLoop = (now) => {
+        const timeSec = now * 0.001;
+
+        if (prefersReducedMotion) {
+          currentProgress = targetProgress;
+        } else {
+          currentProgress += (targetProgress - currentProgress) * 0.095;
+          if (Math.abs(targetProgress - currentProgress) < 0.00015) {
+            currentProgress = targetProgress;
+          }
+        }
+
+        const heroRect = heroSection.getBoundingClientRect();
+        const heroVisible = heroRect.bottom > 0 && heroRect.top < window.innerHeight;
+
+        const progressChanged = Math.abs(currentProgress - lastRenderedProgress) > 0.0001;
+        const animateFallback = !anyFrameLoaded && !prefersReducedMotion && heroVisible;
+
+        if (heroVisible && (progressChanged || needsRedraw || animateFallback)) {
+          const zoom = prefersReducedMotion ? 1 : 1 + currentProgress * 0.15;
+          const frameIdx = Math.round(currentProgress * (TOTAL_FRAMES - 1));
+          const img = anyFrameLoaded ? getBestLoadedFrame(frameIdx) : null;
+
+          if (img) {
+            drawImageCover(img, zoom);
+          } else {
+            drawFallbackScene(currentProgress, timeSec, zoom);
+          }
+
+          updateHeroTypography(currentProgress);
+          lastRenderedProgress = currentProgress;
+          needsRedraw = false;
+        }
+
+        requestAnimationFrame(renderLoop);
+      };
+
+      window.addEventListener('scroll', () => {
+        computeHeroTargetProgress();
+        updateHeaderAndGlobalProgress();
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        computeHeroTargetProgress();
+        updateHeaderAndGlobalProgress();
+      }, { passive: true });
+
+      resizeCanvas();
+      computeHeroTargetProgress();
+      updateHeaderAndGlobalProgress();
+      updateHeroTypography(0);
+      requestAnimationFrame(renderLoop);
+
+      /* =========================================================
+         REVEAL ON SCROLL (INTERSECTION OBSERVER)
+      ========================================================= */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* =========================================================
+         SERVICE CARD -> PRE-FILL BOOKING FORM
+      ========================================================= */
+      const serviceSelect = document.getElementById('service-select');
+      document.querySelectorAll('[data-select-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const serviceName = btn.getAttribute('data-select-service');
+          serviceSelect.value = serviceName;
+          serviceSelect.dispatchEvent(new Event('change'));
+          document.getElementById('contact').scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+          });
+          setTimeout(() => {
+            document.getElementById('full-name').focus({ preventScroll: true });
+          }, 450);
+        });
+      });
+
+      /* =========================================================
+         CONTACT / BOOKING FORM VALIDATION
+      ========================================================= */
+      const bookingForm = document.getElementById('booking-form');
+      const formSuccess = document.getElementById('form-success');
+      const successSummary = document.getElementById('success-summary');
+      const resetFormBtn = document.getElementById('reset-form-btn');
+      const dateInput = document.getElementById('preferred-date');
+
+      // Set minimum selectable date to today (local timezone)
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      const todayISO = `${yyyy}-${mm}-${dd}`;
+      dateInput.min = todayISO;
+
+      const fields = {
+        name: {
+          el: document.getElementById('full-name'),
+          err: document.getElementById('error-name'),
+          validate: (val) => {
+            if (!val.trim()) return 'Please enter your full name.';
+            if (val.trim().length < 2) return 'Name must be at least 2 characters.';
+            return '';
+          }
+        },
+        email: {
+          el: document.getElementById('email'),
+          err: document.getElementById('error-email'),
+          validate: (val) => {
+            if (!val.trim()) return 'Please enter your email address.';
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            if (!emailRegex.test(val.trim())) return 'Please enter a valid email address.';
+            return '';
+          }
+        },
+        phone: {
+          el: document.getElementById('phone'),
+          err: document.getElementById('error-phone'),
+          validate: (val) => {
+            const digits = val.replace(/\D/g, '');
+            if (!val.trim()) return 'Please enter your phone number.';
+            if (digits.length < 7 || digits.length > 15) return 'Please enter a valid phone number.';
+            return '';
+          }
+        },
+        date: {
+          el: dateInput,
+          err: document.getElementById('error-date'),
+          validate: (val) => {
+            if (!val) return 'Please select a preferred date.';
+            if (val < todayISO) return 'Preferred date cannot be in the past.';
+            return '';
+          }
+        },
+        service: {
+          el: serviceSelect,
+          err: document.getElementById('error-service'),
+          validate: (val) => {
+            if (!val) return 'Please choose a treatment or consultation.';
+            return '';
+          }
+        },
+        message: {
+          el: document.getElementById('message'),
+          err: document.getElementById('error-message'),
+          validate: (val) => {
+            if (!val.trim()) return 'Please share a brief note about your goals.';
+            if (val.trim().length < 10) return 'Please provide at least 10 characters.';
+            return '';
+          }
+        }
+      };
+
+      const validateField = (key) => {
+        const field = fields[key];
+        const errorMsg = field.validate(field.el.value);
+        field.err.textContent = errorMsg;
+        field.el.setAttribute('aria-invalid', errorMsg ? 'true' : 'false');
+        return !errorMsg;
+      };
+
+      Object.keys(fields).forEach((key) => {
+        const { el } = fields[key];
+        el.addEventListener('blur', () => validateField(key));
+        el.addEventListener('input', () => {
+          if (el.getAttribute('aria-invalid') === 'true') {
+            validateField(key);
+          }
+        });
+        el.addEventListener('change', () => {
+          if (el.getAttribute('aria-invalid') === 'true') {
+            validateField(key);
+          }
+        });
+      });
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        let firstInvalidEl = null;
+        let allValid = true;
+
+        Object.keys(fields).forEach((key) => {
+          const valid = validateField(key);
+          if (!valid) {
+            allValid = false;
+            if (!firstInvalidEl) firstInvalidEl = fields[key].el;
+          }
+        });
+
+        if (!allValid) {
+          firstInvalidEl.focus();
+          return;
+        }
+
+        const guestName = fields.name.el.value.trim();
+        const chosenService = fields.service.el.value;
+        const chosenDate = new Date(`${fields.date.el.value}T00:00:00`).toLocaleDateString(undefined, {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric'
+        });
+
+        successSummary.textContent = `Thank you, ${guestName}. Your email app should open with a request for ${chosenService} on ${chosenDate} addressed to Logica Aesthetics.`;
+        const body = ['Name: '+guestName,'Email: '+fields.email.el.value.trim(),'Phone: '+fields.phone.el.value.trim(),'Preferred date: '+chosenDate,'Service: '+chosenService,'','Goals or questions:',fields.message.el.value.trim()].join('\n');
+        window.location.href = 'mailto:dacia@logicaaesthetics.com?subject='+encodeURIComponent('Consultation request — '+chosenService)+'&body='+encodeURIComponent(body);
+
+        bookingForm.style.display = 'none';
+        formSuccess.classList.add('is-visible');
+        resetFormBtn.focus();
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        bookingForm.reset();
+        Object.keys(fields).forEach((key) => {
+          fields[key].err.textContent = '';
+          fields[key].el.setAttribute('aria-invalid', 'false');
+        });
+        formSuccess.classList.remove('is-visible');
+        bookingForm.style.display = 'block';
+        fields.name.el.focus();
+      });
+    })();
+  </script>
+<script>window.addEventListener('load',()=>setTimeout(()=>document.getElementById('about')?.scrollIntoView(),50));</script></body>
+</html>
