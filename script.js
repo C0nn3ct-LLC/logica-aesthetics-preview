@@ -1,6 +1,8 @@
-
-const c=document.querySelector('#frames');if(c){const x=c.getContext('2d'),N=+c.dataset.count,imgs=[];let cur=-1;
-for(let i=0;i<N;i++){const im=new Image();im.src=`assets/frames/frame-${String(i).padStart(3,'0')}.jpg`;imgs.push(im)}
-function draw(i){const im=imgs[i];if(!im.complete)return;c.width=innerWidth;c.height=innerHeight;const s=Math.max(c.width/im.width,c.height/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(c.width-w)/2,(c.height-h)/2,w,h)}
-function tick(){const r=c.parentElement.parentElement.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),i=Math.round(p*(N-1));if(i!==cur){cur=i;draw(i)}requestAnimationFrame(tick)}imgs[0].onload=()=>draw(0);tick()}
+const c=document.querySelector('#frames');
+if(c){const x=c.getContext('2d'),N=+c.dataset.count,imgs=[],copy=document.querySelector('.hero-copy');
+let cur=-1,prog=0,target=0;
+for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.src=`assets/frames/frame-${String(i+1).padStart(3,'0')}.jpg`;imgs.push(im)}
+function draw(i,p){const im=imgs[i];if(!im||!im.complete||!im.naturalWidth)return;const dpr=Math.min(devicePixelRatio||1,2);c.width=innerWidth*dpr;c.height=innerHeight*dpr;const zoom=1+p*.22,s=Math.max(c.width/im.naturalWidth,c.height/im.naturalHeight)*zoom,w=im.naturalWidth*s,h=im.naturalHeight*s;x.clearRect(0,0,c.width,c.height);x.drawImage(im,(c.width-w)/2,(c.height-h)/2,w,h)}
+function tick(){const hero=c.closest('.hero'),r=hero.getBoundingClientRect();target=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));prog+=(target-prog)*.14;if(Math.abs(target-prog)<.0005)prog=target;const i=Math.round(prog*(N-1));draw(i,prog);cur=i;document.documentElement.style.setProperty('--scrollp',prog);if(copy){copy.style.transform=`translateY(${-prog*120}px)`;copy.style.opacity=String(Math.max(0,1-prog*1.35))}requestAnimationFrame(tick)}
+imgs.forEach(im=>im.onload=()=>draw(Math.max(0,cur),prog));tick()}
 document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();let ok=true;f.querySelectorAll('[required]').forEach(el=>{const err=el.parentElement.querySelector('.err');const bad=!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));if(err)err.textContent=bad?'Please complete this field.':'';if(bad)ok=false});if(!ok)return;const d=new FormData(f);location.href=`mailto:${f.dataset.email}?subject=${encodeURIComponent('Consultation request')}&body=${encodeURIComponent([...d.entries()].map(([k,v])=>k+': '+v).join('\n'))}`;f.querySelector('.status').textContent='Opening your email app to send the request.'}));
