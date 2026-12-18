@@ -1,0 +1,14 @@
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid #0001}
+.logo{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.04em;text-decoration:none}nav{display:flex;gap:22px}nav a{text-decoration:none;font-size:.92rem}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit}.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero{height:260vh;position:relative}.sticky{position:sticky;top:0;height:100vh;overflow:hidden}.sticky canvas,.sticky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#0009,#0002 65%)}.hero-copy{position:absolute;left:6vw;bottom:12vh;max-width:680px;color:#fff}.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.75rem}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.8rem,7vw,6rem);line-height:.98;margin:.2em 0}h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3.4rem);line-height:1.05}
+section{padding:96px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.card{background:#fff8;border:1px solid #0001;border-radius:24px;padding:28px}.card h3{font-family:Georgia,serif;font-size:1.45rem}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}.poster{width:100%;height:560px;object-fit:cover;border-radius:28px}
+form{display:grid;gap:16px;max-width:680px}label{font-weight:600}input,select,textarea{width:100%;padding:14px;border:1px solid #999;border-radius:12px;font:inherit;background:#fff}.err{color:#b00020;font-size:.9rem;min-height:1.2em}
+iframe{width:100%;height:420px;border:0;border-radius:24px}footer{padding:48px 6vw;background:var(--ink);color:var(--bg)}.page{padding-top:150px}.small{opacity:.75}
+@media(max-width:700px){nav a:not(:last-child){display:none}.split{grid-template-columns:1fr}.poster{height:360px}section{padding:64px 6vw}.hero-copy{bottom:9vh}}
+@media(prefers-reduced-motion:reduce){.hero{height:100vh}html{scroll-behavior:auto}}
